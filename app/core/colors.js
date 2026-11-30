@@ -42,16 +42,23 @@ export function firstFreeColor(taken) {
   return (free || PLAYER_COLORS[0]).id;
 }
 
-// The row of swatches used in the edit-player sheet.
-export function colorSwatchesHtml(selectedId, lang) {
-  return PLAYER_COLORS.map(c => `
+// The row of swatches used in the edit-player sheet. A colour already
+// claimed by someone else at the table is rendered disabled — every
+// player's colour is meant to be unique — but the player's own current
+// colour is always selectable, even though it's technically "taken".
+export function colorSwatchesHtml(selectedId, lang, disabledIds = []) {
+  return PLAYER_COLORS.map(c => {
+    const isDisabled = c.id !== selectedId && disabledIds.includes(c.id);
+    return `
     <button type="button"
-            class="swatch pc-${c.id}${c.id === selectedId ? ' selected' : ''}"
+            class="swatch pc-${c.id}${c.id === selectedId ? ' selected' : ''}${isDisabled ? ' taken' : ''}"
             data-color="${c.id}"
             aria-pressed="${c.id === selectedId}"
             aria-label="${colorName(c.id, lang)}"
-            title="${colorName(c.id, lang)}"></button>
-  `).join('');
+            title="${colorName(c.id, lang)}"
+            ${isDisabled ? 'disabled aria-disabled="true"' : ''}></button>
+  `;
+  }).join('');
 }
 
 // Paints the whole screen in one player's colour. Only `pc-` classes are

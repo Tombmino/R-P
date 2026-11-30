@@ -937,15 +937,13 @@ export function mountScorecard(container, def) {
 
   function renderSwatches() {
     const row = $('colorRow');
-    row.innerHTML = colorSwatchesHtml(pendingColor, state.lang);
-    // Colours already in use elsewhere are dimmed but still choosable —
-    // some tables genuinely want two blues, and blocking it would be
-    // more annoying than the clash.
+    // Every player's colour is meant to be unique, so a colour already
+    // claimed by someone else is rendered disabled and can't be picked.
     const taken = state.players
       .filter((_, i) => i !== state.viewIndex)
       .map(p => p.color);
-    row.querySelectorAll('.swatch').forEach(btn => {
-      if (taken.includes(btn.dataset.color)) btn.classList.add('taken');
+    row.innerHTML = colorSwatchesHtml(pendingColor, state.lang, taken);
+    row.querySelectorAll('.swatch:not(:disabled)').forEach(btn => {
       btn.addEventListener('click', () => {
         pendingColor = btn.dataset.color;
         renderSwatches();

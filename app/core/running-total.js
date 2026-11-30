@@ -755,10 +755,11 @@ export function mountRunningTotal(container, def) {
 
   function renderSwatches() {
     const row = $('colorRow');
-    row.innerHTML = colorSwatchesHtml(pendingColor, state.lang);
+    // Every player's colour is meant to be unique, so a colour already
+    // claimed by someone else is rendered disabled and can't be picked.
     const taken = state.sides.filter((_, i) => i !== state.turnIndex).map(s => s.color);
-    row.querySelectorAll('.swatch').forEach(btn => {
-      if (taken.includes(btn.dataset.color)) btn.classList.add('taken');
+    row.innerHTML = colorSwatchesHtml(pendingColor, state.lang, taken);
+    row.querySelectorAll('.swatch:not(:disabled)').forEach(btn => {
       btn.addEventListener('click', () => {
         pendingColor = btn.dataset.color;
         renderSwatches();

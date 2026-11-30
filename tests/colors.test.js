@@ -56,19 +56,21 @@ for (const game of SCORECARD) {
       assert.equal(new Set(dots).size, 6, `all distinct: ${JSON.stringify(dots)}`);
     }));
 
-  test(`${game}: colours already in use are marked, but still choosable`, () =>
+  test(`${game}: colours already in use are marked and unpickable`, () =>
     withApp(game, async app => {
       await app.page.click('#btnRenamePlayer');
       await app.page.waitForSelector('#playerModal.open');
-      // Player 2 is red, so red is marked taken on player 1's sheet.
+      // Player 2 is red, so red is disabled on player 1's sheet.
+      assert.equal(await app.page.isDisabled('#colorRow .swatch[data-color="red"]'), true);
       const redTaken = await app.page.getAttribute('#colorRow .swatch[data-color="red"]', 'class');
       assert.match(redTaken, /taken/);
+      assert.equal(await app.page.isDisabled('#colorRow .swatch[data-color="blue"]'), false, 'your own colour stays pickable');
       const blueTaken = await app.page.getAttribute('#colorRow .swatch[data-color="blue"]', 'class');
       assert.doesNotMatch(blueTaken, /taken/, 'your own colour is not "taken"');
-      // Choosing it anyway is allowed — some tables want two blues.
-      await app.page.click('#colorRow .swatch[data-color="red"]');
+      // Clicking a disabled swatch does nothing — colours must be unique.
+      await app.page.click('#colorRow .swatch[data-color="red"]', { force: true });
       await app.page.click('#btnSavePlayer');
-      assert.equal(await app.playerDot(0), 'red');
+      assert.equal(await app.playerDot(0), 'blue', 'colour unchanged — red was unpickable');
     }));
 
   test(`${game}: changing colour can be undone`, () =>
@@ -96,6 +98,38 @@ test('farkle: colour can be changed from the same sheet as the name', () =>
     assert.equal(await app.sideDot(0), 'amber');
     assert.equal(await app.screenColor(), 'amber');
   }));
+
+test('farkle: a colour already in use is unpickable', () =>
+  withApp('farkle', async app => {
+    await app.page.click('#btnRenamePlayer');
+    await app.page.waitForSelector('#playerModal.open');
+    assert.equal(await app.page.isDisabled('#colorRow .swatch[data-color="red"]'), true, 'player 2 is red');
+    await app.page.click('#colorRow .swatch[data-color="red"]', { force: true });
+    await app.page.click('#btnSavePlayer');
+    assert.equal(await app.sideDot(0), 'blue', 'colour unchanged — red was unpickable');
+  }));
+
+const ROUND_SCORING = ['rummikub', 'chinchon'];
+
+for (const game of ROUND_SCORING) {
+  test(`${game}: players start on different colours`, () =>
+    withApp(game, async app => {
+      assert.equal(await app.sideDot(0), 'blue');
+      assert.equal(await app.sideDot(1), 'red');
+    }));
+
+  test(`${game}: a colour already in use is unpickable, your own stays pickable`, () =>
+    withApp(game, async app => {
+      // Player 2 is red, so editing player 1's sheet shows red disabled.
+      await app.sideRow(0).locator('[data-edit]').click();
+      await app.page.waitForSelector('#playerModal.open');
+      assert.equal(await app.page.isDisabled('#colorRow .swatch[data-color="red"]'), true);
+      assert.equal(await app.page.isDisabled('#colorRow .swatch[data-color="blue"]'), false, 'your own colour stays pickable');
+      await app.page.click('#colorRow .swatch[data-color="red"]', { force: true });
+      await app.page.click('#btnSavePlayer');
+      assert.equal(await app.sideDot(0), 'blue', 'colour unchanged — red was unpickable');
+    }));
+}
 
 test('truco keeps its own accent — two fixed teams, no colour picker', () =>
   withApp('truco', async app => {

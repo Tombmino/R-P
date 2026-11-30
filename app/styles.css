@@ -147,6 +147,7 @@ body.dark .player-dot.pc-violet { background: #a78bfa; }
 }
 
 .swatch {
+  position: relative;
   aspect-ratio: 1;
   min-height: 44px;
   border-radius: 50%;
@@ -161,7 +162,20 @@ body.dark .player-dot.pc-violet { background: #a78bfa; }
 }
 
 .swatch.taken {
-  opacity: 0.45;
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.swatch.taken::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 0 2px rgba(0,0,0,0.6);
 }
 
 .field-label {
