@@ -15,17 +15,19 @@ async function withApp(opts, fn) {
 
 // ---------- Setup ----------
 
-test('two players named Player 1 and Player 2, both on zero', () => withApp(async app => {
-  assert.equal(await app.sideCount(), 2);
+test('starts with the full 4-player roster, all on zero', () => withApp(async app => {
+  assert.equal(await app.sideCount(), 4);
   assert.equal(await app.sideName(0), 'Player 1');
   assert.equal(await app.sideName(1), 'Player 2');
+  assert.equal(await app.sideName(2), 'Player 3');
+  assert.equal(await app.sideName(3), 'Player 4');
   assert.equal(await app.sideTotal(0), 0);
   assert.equal(await app.sideTotal(1), 0);
+  assert.equal(await app.sideTotal(2), 0);
+  assert.equal(await app.sideTotal(3), 0);
 }));
 
 test('capped at 4 players — a standard tile set does not stretch further', () => withApp(async app => {
-  await app.addPlayer();
-  await app.addPlayer();
   assert.equal(await app.sideCount(), 4);
   assert.equal(await app.page.isDisabled('#btnAddPlayer'), true);
 }));
@@ -37,6 +39,7 @@ test('round status reads "Round 1 of 4" at the start', () => withApp(async app =
 // ---------- Recording a round ----------
 
 test('Record round is disabled until a winner is marked and everyone else has a value', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer(); // down to 2 for this scenario
   assert.equal(await app.canRecordRound(), false);
   await app.markWinner(0);
   assert.equal(await app.canRecordRound(), false, 'still waiting on player 2');
@@ -45,6 +48,7 @@ test('Record round is disabled until a winner is marked and everyone else has a 
 }));
 
 test('the winner logs 0, everyone else logs their typed value', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.enterRoundValue(1, 42);
   await app.recordRound();
@@ -54,6 +58,7 @@ test('the winner logs 0, everyone else logs their typed value', () => withApp(as
 }));
 
 test('marking a different player as winner clears the first mark', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.markWinner(1);
   await app.enterRoundValue(0, 10);
@@ -63,6 +68,7 @@ test('marking a different player as winner clears the first mark', () => withApp
 }));
 
 test('a preset chip stages a value just like typing it', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.addRoundPreset(1, 30);
   await app.recordRound();
@@ -79,6 +85,7 @@ test('more than the max for a round is refused', () => withApp(async app => {
 // ---------- Four rounds, lowest wins ----------
 
 test('after 4 rounds the lowest cumulative total wins', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer(); // 2-player scenario
   // Round 1: p1 wins, p2 takes 50.
   await app.markWinner(0); await app.enterRoundValue(1, 50); await app.recordRound();
   // Round 2: p2 wins, p1 takes 20.
@@ -99,6 +106,7 @@ test('after 4 rounds the lowest cumulative total wins', () => withApp(async app 
 }));
 
 test('a tie for the lowest total after 4 rounds shows joint winners', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   for (let i = 0; i < 4; i++) {
     await app.markWinner(0);
     await app.enterRoundValue(1, 0);
@@ -113,6 +121,7 @@ test('a tie for the lowest total after 4 rounds shows joint winners', () => with
 // ---------- Engine behaviour for this game ----------
 
 test('undo takes back the last recorded round, not just a staged value', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.enterRoundValue(1, 33);
   await app.recordRound();
@@ -131,6 +140,7 @@ test('players can be renamed and recoloured', () => withApp(async app => {
 }));
 
 test('the game survives a reload', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.enterRoundValue(1, 18);
   await app.recordRound();
@@ -140,6 +150,7 @@ test('the game survives a reload', () => withApp(async app => {
 }));
 
 test('saving files the game in history and clears the board', () => withApp(async app => {
+  await app.removePlayer(); await app.removePlayer();
   await app.markWinner(0);
   await app.enterRoundValue(1, 15);
   await app.recordRound();

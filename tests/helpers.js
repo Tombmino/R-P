@@ -152,6 +152,7 @@ function makeApi(page, extra) {
     async canRecordRound() { return !(await page.isDisabled('#btnRecordRound')); },
     async recordRound() { await page.click('#btnRecordRound'); },
     async isEliminated(i) { return (await api.sideRow(i).getAttribute('class')).includes('side-eliminated'); },
+    async removePlayer() { await page.click('#btnRemovePlayer'); },
     async renameSide(i, name) {
       await api.sideRow(i).locator('[data-edit]').click();
       await page.waitForSelector('#playerModal.open');

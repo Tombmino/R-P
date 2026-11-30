@@ -71,7 +71,7 @@ export const chinchonDef = {
   minSides: 2,
   maxSides: 6,
   sideKind: 'player',
-  defaultSideCount: 2,
+  defaultSideCount: 4,
   playerColors: true,
 
   endCondition: { kind: 'elimination', threshold: THRESHOLD },
