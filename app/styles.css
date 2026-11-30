@@ -72,6 +72,28 @@ body.game-truco.dark {
   --accent-soft: rgba(252, 211, 77, 0.18);
 }
 
+/* Rummikub tiles themselves come in four colours (red, blue, black,
+   yellow), so no single one of those would read as "the" tile colour —
+   indigo instead, distinct from every other game's accent. */
+body.game-rummikub {
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+}
+body.game-rummikub.dark {
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.18);
+}
+
+/* Chinchón: the green of a card table. */
+body.game-chinchon {
+  --accent: #15803d;
+  --accent-soft: rgba(21, 128, 61, 0.12);
+}
+body.game-chinchon.dark {
+  --accent: #4ade80;
+  --accent-soft: rgba(74, 222, 128, 0.18);
+}
+
 /* ---------- Player colours ----------
    Each player picks one of six; the screen takes the colour of the
    player whose card is showing, so you know whose turn it is without
@@ -1170,4 +1192,70 @@ body.game-farkle.dark .preset-chip {
   font-size: 0.95rem;
   margin-bottom: 4px;
   color: var(--accent);
+}
+
+/* ---------- Round-scoring games (Rummikub, Chinchón) ----------
+   Every side gets a number each round, not one side per turn, so each
+   row needs two small per-round actions alongside the running total
+   rather than one action row at the bottom of the screen. */
+
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.winner-pill,
+.pending-value-chip {
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.winner-pill:not(.primary) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pending-value-chip {
+  background: var(--surface-2);
+}
+
+/* A negative round delta is a bonus (it lowers the total you're trying
+   to keep low), so it gets the "good" colour — the mirror image of
+   turn-chip-penalty, which flags a bad turn in a highest-wins game. */
+.turn-chip-bonus {
+  background: var(--success-soft);
+  border-color: rgba(22, 163, 74, 0.35);
+  color: var(--success);
+}
+
+.side-row.side-eliminated {
+  opacity: 0.5;
+}
+
+.side-row.side-eliminated .side-total-num {
+  text-decoration: line-through;
+}
+
+/* The name is the only part of a round-scoring row that opens
+   rename/recolour — it's a <button> for tap targeting, but should look
+   exactly like the plain text it replaces. */
+.row-title-edit {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
 }

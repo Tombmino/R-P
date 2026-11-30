@@ -42,10 +42,14 @@ const ASSETS = [
   './core/speech.js',
   './core/scorecard.js',
   './core/running-total.js',
+  './core/round-scoring.js',
+  './core/wakelock.js',
   './games/yahtzee.js',
   './games/generala.js',
   './games/farkle.js',
-  './games/truco.js'
+  './games/truco.js',
+  './games/rummikub.js',
+  './games/chinchon.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -135,6 +135,36 @@ function makeApi(page, extra) {
     async completeSquares(i) { return api.sideRow(i).locator('.tally-square.complete').count(); },
     async hasMilestone(i) { return api.sideRow(i).locator('.milestone-chip').count(); },
 
+    // ---- round-scoring games (Rummikub, Chinchón) ----
+    async roundStatus() { return api.text('#lblRoundStatus'); },
+    async markWinner(i) { await api.sideRow(i).locator('[data-winner]').click(); },
+    async enterRoundValue(i, n) {
+      await api.sideRow(i).locator('[data-enter]').click();
+      await page.waitForSelector('#roundEntryModal.open');
+      await page.fill('#roundTypedAmount', String(n));
+      await page.click('#btnSaveRoundValue');
+    },
+    async addRoundPreset(i, v) {
+      await api.sideRow(i).locator('[data-enter]').click();
+      await page.waitForSelector('#roundEntryModal.open');
+      await page.click(`#roundPresetGrid [data-add="${v}"]`);
+    },
+    async canRecordRound() { return !(await page.isDisabled('#btnRecordRound')); },
+    async recordRound() { await page.click('#btnRecordRound'); },
+    async isEliminated(i) { return (await api.sideRow(i).getAttribute('class')).includes('side-eliminated'); },
+    async renameSide(i, name) {
+      await api.sideRow(i).locator('[data-edit]').click();
+      await page.waitForSelector('#playerModal.open');
+      await page.fill('#playerNameInput', name);
+      await page.click('#btnSavePlayer');
+    },
+    async setSideColor(i, colorId) {
+      await api.sideRow(i).locator('[data-edit]').click();
+      await page.waitForSelector('#playerModal.open');
+      await page.click(`#colorRow .swatch[data-color="${colorId}"]`);
+      await page.click('#btnSavePlayer');
+    },
+
     // ---- rules sheet ----
     async openRules() { await page.click('#btnRules'); await page.waitForSelector('#rulesModal.open'); },
     async closeRules() { await page.click('#btnCloseRules'); },

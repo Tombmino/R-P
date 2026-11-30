@@ -6,6 +6,8 @@ import { renderYahtzee } from './games/yahtzee.js';
 import { renderGenerala } from './games/generala.js';
 import { renderFarkle } from './games/farkle.js';
 import { renderTruco } from './games/truco.js';
+import { renderRummikub } from './games/rummikub.js';
+import { renderChinchon } from './games/chinchon.js';
 import { keepScreenAwake, allowScreenSleep } from './core/wakelock.js';
 
 // --- Service worker ----------------------------------------------------
@@ -91,7 +93,9 @@ const ROUTES = {
   '#/yahtzee':  { id: 'yahtzee',   render: renderYahtzee },
   '#/generala': { id: 'generala',  render: renderGenerala },
   '#/farkle':   { id: 'farkle',    render: renderFarkle },
-  '#/truco':    { id: 'truco',     render: renderTruco }
+  '#/truco':    { id: 'truco',     render: renderTruco },
+  '#/rummikub': { id: 'rummikub',  render: renderRummikub },
+  '#/chinchon': { id: 'chinchon',  render: renderChinchon }
 };
 
 // Each game gets one accent colour (see styles.css) so two score sheets

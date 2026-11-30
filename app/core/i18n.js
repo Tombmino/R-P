@@ -73,7 +73,23 @@ export const COMMON = {
     toastTurn: (name) => `Turno de ${name}`,
     toastUndone: 'Último movimiento deshecho',
     toastSaved: 'Partida guardada en el historial',
-    instantWinToast: (name) => `¡${name} gana la partida!`
+    instantWinToast: (name) => `¡${name} gana la partida!`,
+    // Round-scoring chrome (Rummikub, Chinchón): every side scores
+    // together each round, so this needs its own small vocabulary.
+    roundOfTotal: (n, total) => `Ronda ${n} de ${total}`,
+    stillInLabel: (active, totalSides) => `${active} de ${totalSides} siguen en juego`,
+    endConditionLabel: (c) => c.kind === 'fixedRounds'
+      ? `Se juegan ${c.count} rondas · gana quien tenga menos puntos`
+      : `Quedas eliminado al llegar a ${c.threshold} · gana el último en pie`,
+    recordRound: '✅ Anotar ronda',
+    lowestLabel: 'Menos puntos',
+    eliminatedChip: 'Eliminado',
+    wentOutBtn: '🏆 Cerró / se bajó',
+    wentOutMarked: '🏆 Ganó la ronda',
+    enterValueBtn: 'Anotar puntos',
+    noRoundsYet: 'Sin rondas todavía',
+    roundEntryTitle: (name) => `Puntos de ${name}`,
+    toastRoundRecorded: (n) => `Ronda anotada · empieza la ronda ${n}`
   },
   en: {
     home: 'Home',
@@ -144,7 +160,23 @@ export const COMMON = {
     toastTurn: (name) => `${name}'s turn`,
     toastUndone: 'Last move undone',
     toastSaved: 'Game saved to history',
-    instantWinToast: (name) => `${name} wins the game!`
+    instantWinToast: (name) => `${name} wins the game!`,
+    // Round-scoring chrome (Rummikub, Chinchón): every side scores
+    // together each round, so this needs its own small vocabulary.
+    roundOfTotal: (n, total) => `Round ${n} of ${total}`,
+    stillInLabel: (active, totalSides) => `${active} of ${totalSides} still in`,
+    endConditionLabel: (c) => c.kind === 'fixedRounds'
+      ? `${c.count} rounds are played · lowest total wins`
+      : `Reaching ${c.threshold} points eliminates you · last one standing wins`,
+    recordRound: '✅ Record round',
+    lowestLabel: 'Lowest total',
+    eliminatedChip: 'Eliminated',
+    wentOutBtn: '🏆 Went out / closed',
+    wentOutMarked: '🏆 Won the round',
+    enterValueBtn: 'Enter points',
+    noRoundsYet: 'No rounds yet',
+    roundEntryTitle: (name) => `${name}'s points`,
+    toastRoundRecorded: (n) => `Round recorded · round ${n} begins`
   }
 };
 

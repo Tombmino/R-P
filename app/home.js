@@ -13,7 +13,11 @@ const GAMES = [
   { id: 'farkle',   name: 'Farkle',   kind: 'dice',  href: '#/farkle',
     desc: 'Push your luck, then bank it.' },
   { id: 'truco',    name: 'Truco',    kind: 'cards', href: '#/truco',
-    desc: 'To 30, counted on toothpicks.' }
+    desc: 'To 30, counted on toothpicks.' },
+  { id: 'rummikub', name: 'Rummikub', kind: 'tiles', href: '#/rummikub',
+    desc: '4 rounds, lowest leftover wins.' },
+  { id: 'chinchon', name: 'Chinchón', kind: 'cards', href: '#/chinchon',
+    desc: 'Close the hand, last one standing wins.' }
 ];
 
 export function renderHome(container) {

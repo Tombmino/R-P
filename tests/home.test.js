@@ -6,9 +6,9 @@ const { setup, teardown, freshApp } = require('./helpers');
 before(setup);
 after(teardown);
 
-const GAMES = ['yahtzee', 'generala', 'farkle', 'truco'];
+const GAMES = ['yahtzee', 'generala', 'farkle', 'truco', 'rummikub', 'chinchon'];
 
-test('all four games are on the home screen and none is coming-soon', async () => {
+test('all six games are on the home screen and none is coming-soon', async () => {
   const app = await freshApp({ game: '' });
   try {
     const cards = await app.page.$$eval('.game-card',
@@ -17,8 +17,8 @@ test('all four games are on the home screen and none is coming-soon', async () =
         href: e.getAttribute('href'),
         title: e.querySelector('h2').textContent.trim()
       })));
-    assert.equal(cards.length, 4);
-    assert.deepEqual(cards.map(c => c.title), ['Yahtzee', 'Generala', 'Farkle', 'Truco']);
+    assert.equal(cards.length, 6);
+    assert.deepEqual(cards.map(c => c.title), ['Yahtzee', 'Generala', 'Farkle', 'Truco', 'Rummikub', 'Chinchón']);
     for (const c of cards) {
       assert.ok(!c.cls.includes('coming-soon'), `${c.title} is playable`);
       assert.match(c.href, /^#\//, `${c.title} has a route`);
