@@ -62,6 +62,7 @@ const MAX_UNDO = 25;
 export function mountScorecard(container, def) {
   const STRINGS = mergeStrings(def.strings);
   const MAX_PLAYERS = def.maxPlayers || 6;
+  const MIN_PLAYERS = def.minPlayers || 2;
   const STATE_KEY = `${def.storageKey}.state`;
   const HISTORY_KEY = `${def.storageKey}.history`;
   const UNDO_KEY = `${def.storageKey}.undo`;
@@ -473,7 +474,7 @@ export function mountScorecard(container, def) {
       note.textContent = '';
       note.style.display = 'none';
     }
-    $('btnRemovePlayer').disabled = state.players.length <= 1;
+    $('btnRemovePlayer').disabled = state.players.length <= MIN_PLAYERS;
 
     // Players bar
     const bar = $('playersBar');
@@ -971,7 +972,7 @@ export function mountScorecard(container, def) {
   });
 
   $('btnRemovePlayer').addEventListener('click', () => {
-    if (state.players.length <= 1) return;
+    if (state.players.length <= MIN_PLAYERS) return;
     const current = state.players[state.viewIndex];
     if (!confirm(t().deleteConfirm(current.name))) return;
     pushUndoSnapshot();

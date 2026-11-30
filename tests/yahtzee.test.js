@@ -118,14 +118,13 @@ test('players: add up to 6, then blocked', () => withApp(async app => {
   assert.equal(await app.toast(), 'Maximum 6 players in this version.');
 }));
 
-test('players: rename and remove; last player cannot be removed', () => withApp(async app => {
+test('players: rename and remove; cannot go below 2 players', () => withApp(async app => {
   await app.rename('Ana');
   assert.equal(await app.activePlayer(), 'Ana');
   await app.rename('A very long name that goes on');
   assert.equal(await app.activePlayer(), 'A very long name t', 'cut to 18 characters');
-  await app.page.click('#btnRemovePlayer');
-  assert.equal(await app.playerCount(), 1);
-  assert.equal(await app.page.isDisabled('#btnRemovePlayer'), true);
+  assert.equal(await app.playerCount(), 2);
+  assert.equal(await app.page.isDisabled('#btnRemovePlayer'), true, '2 is the minimum to play');
 }));
 
 test('each player keeps their own card', () => withApp(async app => {
