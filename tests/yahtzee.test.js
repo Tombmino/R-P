@@ -111,7 +111,11 @@ test('players: add up to 6, then blocked', () => withApp(async app => {
   assert.equal(await app.activePlayer(), 'Player 6', 'new player becomes active');
   await app.addPlayer();
   assert.equal(await app.playerCount(), 6);
-  assert.equal(app.dialogs.at(-1).message, 'Maximum 6 players in this version.');
+  // A toast, not a blocking dialog — hitting the cap shouldn't interrupt
+  // play with a native alert() (see DECISIONS.md: routine actions never
+  // use popups, only ending a game or deleting data does).
+  assert.equal(app.dialogs.length, 0, 'no native dialog for a routine limit');
+  assert.equal(await app.toast(), 'Maximum 6 players in this version.');
 }));
 
 test('players: rename and remove; last player cannot be removed', () => withApp(async app => {

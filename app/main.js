@@ -6,6 +6,7 @@ import { renderYahtzee } from './games/yahtzee.js';
 import { renderGenerala } from './games/generala.js';
 import { renderFarkle } from './games/farkle.js';
 import { renderTruco } from './games/truco.js';
+import { keepScreenAwake, allowScreenSleep } from './core/wakelock.js';
 
 // --- Service worker ----------------------------------------------------
 // Registering is only half of it. A browser decides for itself when to
@@ -111,6 +112,11 @@ function route() {
   app.innerHTML = '';
   setGameClass(entry.id);
   entry.render(app);
+  // Keep the screen on only while an actual game is open — the phone
+  // sits untouched on the table between turns. No reason to hold the
+  // lock on the home chooser.
+  if (entry.id) keepScreenAwake();
+  else allowScreenSleep();
 }
 
 window.addEventListener('hashchange', route);

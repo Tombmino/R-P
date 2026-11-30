@@ -12,6 +12,24 @@ export function showToast(message, durationMs = 1900) {
   toastTimer = setTimeout(() => el.classList.remove('show'), durationMs);
 }
 
+// A history entry's display date is derived from its stored ISO
+// timestamp at render time, in whatever language is active right now —
+// rather than trusting a pre-formatted string baked in at save time,
+// which would keep showing its original language forever even after the
+// person switches the app's language. `g.date` (the old pre-formatted
+// field) is only a fallback, for entries saved before dateISO existed.
+export function formatHistoryDate(entry, lang) {
+  if (entry && entry.dateISO) {
+    const d = new Date(entry.dateISO);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    }
+  }
+  return (entry && entry.date) || '';
+}
+
 export function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')

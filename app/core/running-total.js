@@ -50,7 +50,7 @@
 // ---------------------------------------------------------------------
 
 import { loadJSON, saveJSON } from './storage.js';
-import { showToast, escapeHtml } from './ui.js';
+import { showToast, escapeHtml, formatHistoryDate } from './ui.js';
 import { mergeStrings, LANG_LABEL } from './i18n.js';
 import { APP_VERSION } from './config.js';
 import { mountRules, RULES_MODAL_HTML } from './rules.js';
@@ -646,7 +646,7 @@ export function mountRunningTotal(container, def) {
           `<span class="history-chip">${medalFor(typeof s.rank === 'number' ? s.rank : i + 1)} ${escapeHtml(s.name)}: ${s.total}</span>`
         ).join('');
         card.innerHTML =
-          `<div class="history-card-top"><span>${escapeHtml(g.date)}</span>` +
+          `<div class="history-card-top"><span>${escapeHtml(formatHistoryDate(g, state.lang))}</span>` +
           `<span>${rows.length} ${dict.playersShort}</span></div>` +
           (g.label ? `<div class="history-label">${escapeHtml(g.label)}</div>` : '') +
           `<div class="history-winner">🏆 ${names} — ${score} pts</div>` +
@@ -724,7 +724,7 @@ export function mountRunningTotal(container, def) {
 
   $('btnAddPlayer').addEventListener('click', () => {
     const dict = t();
-    if (state.sides.length >= MAX_SIDES) { alert(dict.maxPlayersAlert(MAX_SIDES)); return; }
+    if (state.sides.length >= MAX_SIDES) { showToast(dict.maxPlayersAlert(MAX_SIDES)); return; }
     pushUndoSnapshot();
     const key = def.sideKind === 'team' ? 'defaultTeamPrefix' : 'defaultPlayerPrefix';
     const free = firstFreeColor(state.sides.map(s => s.color));
