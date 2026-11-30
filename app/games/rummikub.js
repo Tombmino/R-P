@@ -71,7 +71,7 @@ export const rummikubDef = {
   minSides: 2,
   maxSides: 4,
   sideKind: 'player',
-  defaultSideCount: 4,
+  defaultSideCount: 2,
   playerColors: true,
 
   endCondition: { kind: 'fixedRounds', count: 4 },
